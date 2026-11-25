@@ -134,65 +134,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- FORMULARIO DE POSTULACIÓN -->
+<!-- POSTULACIÓN (Google Form) -->
 <section class="postul-section" id="postulacion">
   <div class="postul-inner">
     <span class="eyebrow eyebrow-dark reveal">Sumate a la red</span>
     <h2 class="h2 dark reveal d1">Quiero sumarme a <em>Psi a Todo.</em></h2>
-    <p class="body body-muted reveal d2" style="margin-bottom:2rem">Completá el formulario de postulación para ser parte de nuestra red de profesionales. Nos contactaremos a la brevedad.</p>
-
-    <div class="reveal d2">
-      <label class="fl-light">Nombre *</label>
-      <input class="fi-light" type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name">
-      <label class="fl-light">Apellido *</label>
-      <input class="fi-light" type="text" name="apellido" placeholder="Tu apellido" autocomplete="family-name">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
-        <div>
-          <label class="fl-light">Email *</label>
-          <input class="fi-light" type="email" name="email" placeholder="tu@email.com" autocomplete="email">
-        </div>
-        <div>
-          <label class="fl-light">Teléfono *</label>
-          <input class="fi-light" type="tel" name="telefono" placeholder="+54 9 11 XXXX XXXX" autocomplete="tel">
-        </div>
-      </div>
-      <label class="fl-light">Matrícula profesional *</label>
-      <input class="fi-light" type="text" name="matricula" placeholder="Ej: MN 12345">
-      <label class="fl-light">Enfoque/especialidad *</label>
-      <select class="fsel-light" name="enfoque">
-        <option value="">Seleccioná una opción</option>
-        <option>Psicoanálisis</option>
-        <option>Terapia cognitivo-conductual</option>
-        <option>Psiquiatría</option>
-        <option>Orientación vocacional</option>
-        <option>Evaluaciones psicodiagnósticas</option>
-        <option>Otro</option>
-      </select>
-      <label class="fl-light">Años de experiencia</label>
-      <select class="fsel-light" name="experiencia">
-        <option value="">Seleccioná una opción</option>
-        <option>Primer año de ejercicio (joven profesional)</option>
-        <option>1 a 3 años</option>
-        <option>3 a 7 años</option>
-        <option>Más de 7 años</option>
-      </select>
-      <label class="fl-light">Modalidad de atención que ofrecés</label>
-      <select class="fsel-light" name="modalidad">
-        <option>Presencial y virtual</option>
-        <option>Solo presencial</option>
-        <option>Solo virtual</option>
-      </select>
-      <label class="fl-light">Contanos brevemente tu recorrido y por qué querés sumarte a Psi a Todo</label>
-      <textarea class="fta-light" name="mensaje" placeholder="Tu motivación, especialidades, población con la que trabajás..." style="min-height:120px"></textarea>
-      <button class="fbtn-light" onclick="submitPostulacion(this)">Enviar postulación <i class="ti ti-send"></i></button>
-      <p class="postul-note">* Nos contactaremos a la brevedad para continuar el proceso de incorporación.</p>
-    </div>
-
-    <div id="postul-thanks" style="display:none;text-align:center;padding:2.5rem 0">
-      <div style="font-size:3rem;color:var(--red);margin-bottom:1rem"><i class="ti ti-circle-check"></i></div>
-      <h3 style="font-family:'Times New Roman',serif;font-size:1.4rem;margin-bottom:.5rem">Recibimos tu postulación.</h3>
-      <p class="body body-muted">Nos contactaremos a la brevedad. Gracias por tu interés en Psi a Todo.</p>
-    </div>
+    <p class="body body-muted reveal d2" style="margin-bottom:1rem">Completá el formulario de postulación para ser parte de nuestra red de profesionales. Nos contactaremos a la brevedad para continuar el proceso de incorporación.</p>
+    <p class="body body-muted reveal d2" style="margin-bottom:2rem">Tené a mano tu matrícula, el seguro de mala praxis y tu CV: el formulario te pide adjuntarlos. Para subir archivos, Google te va a pedir que inicies sesión con una cuenta de Google.</p>
+    <a class="fbtn-light reveal d2" id="btn-postulacion" href="https://docs.google.com/forms/d/e/1FAIpQLSd-ydpgDJzswRts1g3WtvZeDuab04jmd6ZEv4YQqDkhjSfByw/viewform" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Completar formulario de postulación <i class="ti ti-external-link"></i></a>
   </div>
 </section>
 
@@ -204,26 +153,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/shared.js"></script>
 <script src="assets/sheets.js"></script>
 <script>
-async function submitPostulacion(btn) {
-  const cont = btn.closest('div');
-  const campos = cont.querySelectorAll('input, textarea, select');
-  for (const c of campos) {
-    if (!c.checkValidity()) {
-      c.reportValidity();
-      c.focus();
-      return;
-    }
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Enviando…';
-
-  const datos = juntarDatos(cont);
-  await enviarAPlanilla('postulacion', datos);
-
-  cont.style.display = 'none';
-  document.getElementById('postul-thanks').style.display = 'block';
-}
+// Evento para GTM: clic en el botón de postulación (el envío ocurre en Google Forms)
+document.getElementById('btn-postulacion')?.addEventListener('click', () => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'postulacion_click' });
+});
 </script>
 </body>
 </html>

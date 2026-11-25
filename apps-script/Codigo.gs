@@ -192,18 +192,11 @@ function doPost(e) {
       hoja = ss.insertSheet(nombreHoja);
     }
 
-    // Si la hoja está vacía, crear encabezados con las claves recibidas
-    if (hoja.getLastRow() === 0) {
-      var claves = ['fecha'].concat(Object.keys(datos).filter(function(k) {
-        return k !== 'tipo';
-      }));
-      hoja.appendRow(claves);
-      hoja.getRange(1, 1, 1, claves.length)
-          .setFontWeight('bold')
-          .setBackground('#212121')
-          .setFontColor('#fff7ec');
-      hoja.setFrozenRows(1);
-    }
+    // Encabezados: si falta alguna columna para un dato recibido, se agrega
+    // al final. Así ningún campo nuevo del formulario se pierde.
+    asegurarColumnas(hoja, ['fecha'].concat(Object.keys(datos).filter(function(k) {
+      return k !== 'tipo';
+    })));
 
     // Armar la fila siguiendo el orden de los encabezados existentes
     var encabezados = hoja.getRange(1, 1, 1, hoja.getLastColumn())
@@ -213,7 +206,8 @@ function doPost(e) {
       if (clave === 'fecha') {
         return new Date();
       }
-      return datos[clave] || '';
+      var valor = datos[clave];
+      return (valor === undefined || valor === null) ? '' : valor;
     });
 
     hoja.appendRow(fila);
@@ -234,8 +228,30 @@ function doPost(e) {
 
 
 /**
- * Envía un mail cuando llega una consulta nueva.
- * Para activarlo: descomentar la llamada en doPost() y poner el mail.
+ * Se asegura de que la fila 1 tenga todas las claves recibidas.
+ * Las que faltan se agregan al final, con el mismo formato de encabezado.
+ */
+function asegurarColumnas(hoja, claves) {
+  var existentes = [];
+  if (hoja.getLastRow() > 0 && hoja.getLastColumn() > 0) {
+    existentes = hoja.getRange(1, 1, 1, hoja.getLastColumn()).getValues()[0]
+      .map(function(h) { return String(h).trim(); });
+  }
+
+  var faltantes = claves.filter(function(k) { return existentes.indexOf(k) === -1; });
+  if (!faltantes.length) return;
+
+  var desde = existentes.length + 1;
+  hoja.getRange(1, desde, 1, faltantes.length).setValues([faltantes])
+      .setFontWeight('bold')
+      .setBackground('#212121')
+      .setFontColor('#fff7ec');
+  hoja.setFrozenRows(1);
+}
+
+
+/**
+ * Envía un mail cuando llega un formulario nuevo.
  */
 function enviarNotificacion(datos, tipoFormulario) {
   var destinatario = 'info@psiatodo.com';
@@ -250,7 +266,7 @@ function enviarNotificacion(datos, tipoFormulario) {
 
   var cuerpo = titulo + (persona ? ' de ' + persona : '') + ':\n\n';
   for (var clave in datos) {
-    if (clave === 'tipo') continue;
+    if (clave === 'tipo' || datos[clave] === '') continue;
     cuerpo += clave + ': ' + datos[clave] + '\n';
   }
   cuerpo += '\n---\nVer todas: ' + getRespuestasSS().getUrl();
