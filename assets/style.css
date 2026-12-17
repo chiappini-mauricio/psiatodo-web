@@ -864,3 +864,171 @@ blockquote.testimonial strong { color:var(--yellow); font-style:normal; font-wei
   text-shadow: none;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTILO UNIFICADO CON LA MEMBRESÍA (membresia.psiatodo.com)
+   Menú: barra oscura arriba y cápsula flotante al bajar.
+   Botones: redondeados (cápsula), texto normal sin mayúsculas.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Menú ── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #1e1e1e;
+  padding: 8px 0;
+  transition: background .35s ease;
+}
+.header.scrolled { background: transparent; }
+.nav {
+  position: relative;
+  top: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 56px;
+  padding: 0 var(--pad);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  transition: max-width .45s cubic-bezier(.16,1,.3,1), background .35s ease, box-shadow .35s ease, border-color .35s ease, padding .35s ease;
+}
+.nav.scrolled {
+  height: 56px;
+  max-width: min(1140px, calc(100% - 24px));
+  padding: 0 8px 0 22px;
+  background: rgba(30,30,30,.86);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-color: rgba(255,247,236,.08);
+  box-shadow: 0 14px 40px rgba(30,30,30,.22), 0 2px 6px rgba(30,30,30,.12);
+}
+.nav-links { gap: 4px; }
+.nav-links a {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255,247,236,.78);
+  padding: 9px 16px;
+  border-radius: 999px;
+  transition: color .2s, background .2s;
+}
+.nav-links a:not(.nav-cta)::after { display: none; }
+.nav-links a:not(.nav-cta):hover { color: var(--cream); background: rgba(255,247,236,.08); }
+.nav-links a:not(.nav-cta).active { color: var(--yellow); background: rgba(237,189,53,.12); }
+.nav-links .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.nav-links .nav-cta::after { content: '↗'; font-size: 14px; transition: transform .2s; }
+.nav-links .nav-cta:hover { background: #f4ca44; transform: none; box-shadow: none; }
+.nav-links .nav-cta:hover::after { transform: translate(2px, -2px); }
+
+/* Pantallas medianas: un poco más compacto para que entre todo */
+@media (max-width: 1220px) {
+  .nav-links a { font-size: 14px; padding: 8px 12px; }
+  .nav-links .nav-cta { padding: 10px 16px; font-size: 14px; }
+}
+
+/* Botón hamburguesa redondo */
+.burger {
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255,247,236,.18);
+  border-radius: 999px;
+}
+.burger span { width: 18px; }
+
+/* Menú del celular: panel redondeado debajo de la barra */
+.mob-menu {
+  inset: 76px 12px auto 12px;
+  max-height: calc(100vh - 92px);
+  padding: 10px;
+  gap: 2px;
+  background: rgba(30,30,30,.96);
+  border: 1px solid rgba(255,247,236,.08);
+  border-radius: 26px;
+  box-shadow: 0 14px 40px rgba(30,30,30,.3);
+}
+.mob-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255,247,236,.78);
+  border-bottom: 0;
+  border-radius: 999px;
+}
+.mob-menu a:hover { color: var(--cream); background: rgba(255,247,236,.08); padding-left: 16px; }
+.mob-menu a.active { color: var(--yellow); background: rgba(237,189,53,.12); padding-left: 16px; }
+.mob-menu .mob-cta,
+.mob-menu .mob-cta:hover {
+  justify-content: center;
+  margin-top: 8px;
+  padding: 0 16px;
+  background: var(--yellow);
+  color: var(--dark);
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.mob-menu .mob-cta:hover { background: #f4ca44; }
+
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .burger    { display: flex; }
+  .nav.scrolled { padding: 0 6px 0 18px; }
+}
+@media (min-width: 1025px) {
+  .mob-menu, .mob-menu.open { display: none; }
+}
+[id] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) { .header, .nav { transition: none; } }
+
+/* ── Botones ── */
+.btn {
+  font-family: 'Plus Jakarta Sans', 'Raleway', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 13px 24px;
+  border-radius: 999px;
+  box-shadow: none;
+  line-height: 1.2;
+}
+.btn::before { display: none; }
+.btn-lg { padding: 15px 28px; font-size: 16px; }
+.btn-yellow:hover, .btn-red:hover, .btn-dark:hover, .btn-cream:hover, .btn-outline:hover { transform: none; box-shadow: none; }
+.btn:active { transform: translateY(1px); }
+.btn-outline { border: 1.5px solid rgba(255,247,236,.35); color: rgba(255,247,236,.85); }
+.btn-outline:hover { border-color: var(--cream); }
+
+/* Botones de formularios */
+.fbtn, .fbtn-light, .fbtn-back {
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 999px;
+}
+.fbtn, .fbtn-light { font-weight: 600; padding: 15px; box-shadow: none; }
+.fbtn:hover, .fbtn-light:hover { transform: none; box-shadow: none; }
+.fbtn-back { font-size: 14px; font-weight: 500; padding: 13px; }

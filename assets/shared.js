@@ -17,7 +17,11 @@ window.addEventListener('scroll', () => {
 
   const nav = document.querySelector('.nav');
   if (nav) {
-    nav.classList.toggle('scrolled', winScroll > 20);
+    nav.classList.toggle('scrolled', winScroll > 8);
+  }
+  const header = document.querySelector('.header');
+  if (header) {
+    header.classList.toggle('scrolled', winScroll > 8);
   }
 }, { passive: true });
 
