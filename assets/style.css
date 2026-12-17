@@ -1053,3 +1053,9 @@ h1 em, h2 em, .h1 em, .h2 em { font-weight: 500; }
 }
 .nav.scrolled { background: rgba(30,30,30,.86); box-shadow: 0 14px 40px rgba(30,30,30,.22), 0 2px 6px rgba(30,30,30,.12); }
 @media (max-width: 1024px) { .nav, .nav.scrolled { padding: 0 6px 0 18px; } }
+
+/* El fondo del hero sigue por detrás de la cápsula del menú (sin franja vacía arriba) */
+.header { margin-bottom: -76px; }
+.hero, .page-hero { padding-top: calc(3.8rem + 76px); }
+.post-hero { padding-top: 76px; }
+@media (min-width: 900px) { .page-hero { min-height: 476px; } }
