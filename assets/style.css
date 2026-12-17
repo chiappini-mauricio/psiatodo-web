@@ -1053,3 +1053,9 @@ h1 em, h2 em, .h1 em, .h2 em { font-weight: 500; }
 }
 .nav.scrolled { background: rgba(30,30,30,.86); box-shadow: 0 14px 40px rgba(30,30,30,.22), 0 2px 6px rgba(30,30,30,.12); }
 @media (max-width: 1024px) { .nav, .nav.scrolled { padding: 0 6px 0 18px; } }
+
+/* PRUEBA: títulos con serif condensada e interlineado ajustado (estilo del manual de marca) */
+h1, h2, .h1, .h2, .hero-title, .page-hero .h1 { font-family: 'Instrument Serif', 'Fraunces', Georgia, serif; font-weight: 400; line-height: .95; letter-spacing: -.01em; }
+h1 em, h2 em, .h1 em, .h2 em { font-weight: 400; }
+.h1 { font-size: clamp(2.8rem, 7.5vw, 4.4rem); }
+.h2 { font-size: clamp(2.2rem, 5.5vw, 3.2rem); }
