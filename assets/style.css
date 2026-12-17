@@ -871,6 +871,9 @@ blockquote.testimonial strong { color:var(--yellow); font-style:normal; font-wei
    Botones: redondeados (cápsula), texto normal sin mayúsculas.
    ═══════════════════════════════════════════════════════════════ */
 
+/* Según el manual de identidad visual: Raleway para textos de interfaz */
+.nav-links a, .mob-menu a, .btn, .fbtn, .fbtn-light, .fbtn-back { font-family: 'Raleway', sans-serif; }
+
 /* ── Menú ── */
 .header {
   position: sticky;
@@ -1005,7 +1008,6 @@ blockquote.testimonial strong { color:var(--yellow); font-style:normal; font-wei
 
 /* ── Botones ── */
 .btn {
-  font-family: 'Plus Jakarta Sans', 'Raleway', sans-serif;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0;
