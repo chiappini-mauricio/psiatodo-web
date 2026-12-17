@@ -68,6 +68,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .postul-section { background:var(--cream); }
     .postul-inner { max-width:800px; margin:0 auto; padding:4rem var(--pad); }
     .postul-note { font-size:12px; color:rgba(33,33,33,.45); margin-top:.5rem; line-height:1.6; }
+    /* Banner membresía de formación */
+    .memb-banner { background:var(--red); color:var(--cream); position:relative; overflow:hidden; }
+    .memb-banner::before, .memb-banner::after { content:''; position:absolute; border-radius:50%; pointer-events:none; }
+    .memb-banner::before { width:340px; height:340px; right:-120px; top:-140px; border:1px solid rgba(255,247,236,.28); }
+    .memb-banner::after  { width:220px; height:110px; border-radius:220px 220px 0 0; left:-60px; bottom:0; background:rgba(255,247,236,.08); }
+    .memb-inner { max-width:var(--max); margin:0 auto; padding:3.5rem var(--pad); position:relative; z-index:1; display:grid; grid-template-columns:1.15fr 1fr; grid-template-areas:"tit lista" "cta lista"; column-gap:2.5rem; align-items:center; }
+    .memb-inner > div:first-child { grid-area:tit; align-self:end; }
+    .memb-cta { grid-area:cta; align-self:start; }
+    .memb-list { grid-area:lista; }
+    .memb-banner .eyebrow { color:var(--cream); background:rgba(255,247,236,.14); border:1px solid rgba(255,247,236,.4); }
+    .memb-banner .h2 em { color:var(--cream); text-shadow:none; }
+    .memb-banner .h2 { margin-bottom:1.75rem; }
+    .memb-lead { font-size:15px; line-height:1.75; color:var(--cream); margin-bottom:1.75rem; }
+    .memb-list { list-style:none; display:flex; flex-direction:column; gap:1.1rem; border-left:1px solid rgba(255,247,236,.35); padding-left:1.5rem; }
+    .memb-list li { font-size:14px; line-height:1.65; color:var(--cream); }
+    .memb-list strong { display:block; font-family:'Times New Roman',serif; font-size:1.1rem; font-weight:400; color:var(--cream); margin-bottom:.15rem; }
+    .memb-note { display:block; font-size:12px; color:var(--cream); margin-top:.85rem; }
+    @media(max-width:760px){
+      .memb-inner { grid-template-columns:1fr; grid-template-areas:"tit" "lista" "cta"; row-gap:2rem; padding:3rem var(--pad); }
+      .memb-banner .h2 { margin-bottom:0; }
+      .memb-banner .btn { width:100%; justify-content:center; white-space:normal; text-align:center; }
+    }
   </style>
 </head>
 <body>
@@ -134,6 +156,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- BANNER MEMBRESÍA DE FORMACIÓN -->
+<section class="memb-banner" id="membresia" aria-labelledby="memb-titulo">
+  <div class="memb-inner">
+    <div>
+      <span class="eyebrow reveal">Membresía de formación</span>
+      <h2 class="h2 reveal d1" id="memb-titulo">Conocé nuestra membresía de <em>formación profesional.</em></h2>
+    </div>
+    <div class="memb-cta reveal d2">
+        <a class="btn btn-cream" id="btn-membresia" href="https://membresia.psiatodo.com/?utm_source=psiatodo&amp;utm_medium=web&amp;utm_campaign=profesionales" target="_blank" rel="noopener">Conocé las formas de participar <i class="ti ti-arrow-right"></i></a>
+        <span class="memb-note">Si te interesa un solo curso o taller, también podés tomarlo por separado.</span>
+    </div>
+    <ul class="memb-list reveal d2">
+      <li><strong>Acceso a la formación anual</strong>De marzo a noviembre, en modalidad sincrónica y asincrónica.</li>
+      <li><strong>Acceso a talleres anteriores</strong>Los talleres ya dictados, para ver a tu ritmo.</li>
+      <li><strong>Supervisiones</strong>Espacios para pensar tus casos con colegas y docentes.</li>
+    </ul>
+  </div>
+</section>
+
 <!-- POSTULACIÓN (Google Form) -->
 <section class="postul-section" id="postulacion">
   <div class="postul-inner">
@@ -157,6 +198,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 document.getElementById('btn-postulacion')?.addEventListener('click', () => {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'postulacion_click' });
+});
+// Evento para GTM: clic en el banner de la membresía de formación
+document.getElementById('btn-membresia')?.addEventListener('click', () => {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'membresia_click' });
 });
 </script>
 </body>
