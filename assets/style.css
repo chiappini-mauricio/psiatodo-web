@@ -1059,3 +1059,30 @@ h1 em, h2 em, .h1 em, .h2 em { font-weight: 500; }
 .hero, .page-hero { padding-top: calc(3.8rem + 76px); }
 .post-hero { padding-top: 76px; }
 @media (min-width: 900px) { .page-hero { min-height: 476px; } }
+
+/* Etiquetas sobre los títulos: línea corta + texto espaciado, como en la membresía (sin cápsula) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  margin-bottom: 14px;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.eyebrow::before { content: ''; width: 28px; height: 1.5px; background: currentColor; flex-shrink: 0; }
+.eyebrow, .eyebrow-yellow, .eyebrow-red, .eyebrow-dark, .eyebrow-muted,
+.sec-dark .eyebrow-yellow, .sec-dark .eyebrow-red, .hero-dark .eyebrow-yellow, .memb-banner .eyebrow {
+  background: none; border: 0; box-shadow: none;
+}
+/* Fondos claros: terracota */
+.eyebrow-yellow, .eyebrow-red, .eyebrow-dark { color: #a8403f; }
+/* Fondos oscuros y de color */
+.sec-dark .eyebrow-yellow, .hero-dark .eyebrow-yellow { color: var(--yellow); }
+.sec-dark .eyebrow-red { color: #f0a6a0; }
+.sec-dark .eyebrow-dark, .eyebrow-muted { color: rgba(255,247,236,.8); }
+.sec-red .eyebrow, .sec-blue .eyebrow, .memb-banner .eyebrow { color: var(--cream); }
