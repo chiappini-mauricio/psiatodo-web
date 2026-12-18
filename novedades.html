@@ -89,32 +89,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="sec sec-cream" style="padding-top:0">
-  <div class="inner">
-    <div class="newsletter-box">
-      <div class="newsletter-inner">
-        <span class="eyebrow eyebrow-muted" style="margin-bottom:.75rem">Suscripción</span>
-        <h3>¿Querés recibir las novedades de Psi a Todo?</h3>
-        <p>Cargá tus datos y recibí propuestas y artículos directamente en tu mail.</p>
-        <div class="newsletter-row">
-          <input class="fi" type="email" placeholder="tu@email.com" autocomplete="email">
-          <button class="fbtn" style="margin-top:0" onclick="submitNewsletter(this)">Suscribirme</button>
-        </div>
-        <div style="display:flex;gap:.75rem;margin-top:.75rem">
-          <input class="fi" type="text" placeholder="Nombre" autocomplete="given-name" style="flex:1">
-          <input class="fi" type="text" placeholder="Apellido" autocomplete="family-name" style="flex:1">
-        </div>
-        <label style="display:flex;align-items:flex-start;gap:.6rem;margin-top:.75rem;cursor:pointer">
-          <input type="checkbox" style="margin-top:3px;accent-color:var(--yellow)">
-          <span style="font-size:11px;color:rgba(255,247,236,.6);line-height:1.5">He leído y acepto la <a href="privacidad.html" target="_blank" style="color:var(--yellow);text-decoration:underline;">política de privacidad</a>.</span>
-        </label>
-        <p class="newsletter-note">Al hacer clic en el botón aceptás que tus datos sean procesados por herramientas de email marketing de acuerdo a sus políticas de privacidad.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <div id="footer-placeholder"></div>
@@ -122,11 +96,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/nav-footer.js"></script>
 <script src="assets/shared.js"></script>
 <script src="assets/sheets.js"></script>
-<script>
-function submitNewsletter(btn) {
-  const box = btn.closest('.newsletter-inner');
-  box.innerHTML = '<div style="text-align:center;padding:1.5rem 0"><div style="font-size:2.5rem;color:var(--yellow);margin-bottom:.75rem"><i class="ti ti-circle-check"></i></div><p style="color:rgba(255,247,236,.7);font-size:14px">¡Gracias! Ya estás suscripto/a a las novedades de Psi a Todo.</p></div>';
-}
-</script>
 </body>
 </html>
